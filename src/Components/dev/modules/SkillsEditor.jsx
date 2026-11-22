@@ -1,10 +1,18 @@
 import React, { useState } from 'react';
 import { getIcon } from '../../../data/registries/iconRegistry';
-import { FaPlus, FaTrash, FaCheck, FaTimes } from 'react-icons/fa';
+import SnippetModal from './SnippetModal';
+import { formatItemSnippet, copyToClipboard } from '../utils/storage';
+import { FaPlus, FaTrash, FaCheck, FaTimes, FaCopy, FaCode } from 'react-icons/fa';
 
 export default function SkillsEditor({ data = {}, technologies = [], onChange }) {
   const categoryKeys = Object.keys(data);
   const [activeCategory, setActiveCategory] = useState(categoryKeys[0] || '');
+  const [copiedId, setCopiedId] = useState(null);
+
+  // Modal de snippet
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalSnippet, setModalSnippet] = useState('');
+  const [modalTitle, setModalTitle] = useState('');
 
   const [newCatId, setNewCatId] = useState('');
   const [newCatLabel, setNewCatLabel] = useState('');
@@ -71,13 +79,27 @@ export default function SkillsEditor({ data = {}, technologies = [], onChange })
     setActiveCategory(remaining[0] || '');
   };
 
+  const handleOpenSnippetModal = (item) => {
+    const code = formatItemSnippet(item, 'skillTreeBranch');
+    setModalTitle(`Fragmento de Rama: ${item.label}`);
+    setModalSnippet(code);
+    setModalOpen(true);
+  };
+
+  const handleQuickCopy = async (item) => {
+    const code = formatItemSnippet(item, 'skillTreeBranch');
+    await copyToClipboard(code);
+    setCopiedId(item.id);
+    setTimeout(() => setCopiedId(null), 1800);
+  };
+
   return (
-    <div className="flex flex-col gap-6 max-w-4xl">
+    <div className="flex flex-col gap-6 max-w-5xl font-mono text-xs">
       <div>
-        <h3 className="text-sm font-mono font-bold text-zinc-200">
+        <h3 className="text-sm font-bold text-zinc-200">
           Configuración del Skill Tree (Árbol de Habilidades)
         </h3>
-        <p className="text-xs text-zinc-400 font-mono">
+        <p className="text-xs text-zinc-400">
           Cada pestaña del árbol agrupa herramientas alrededor de un núcleo central. Selecciona las herramientas asociadas desde el catálogo.
         </p>
       </div>
@@ -115,6 +137,36 @@ export default function SkillsEditor({ data = {}, technologies = [], onChange })
       {/* Formulario de la categoría activa */}
       {currentCategory && (
         <div className="flex flex-col gap-5 p-4 bg-zinc-950/80 border border-zinc-800 rounded font-mono text-xs">
+          <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
+            <span className="text-xs font-bold text-(--sketch-primary)">
+              Rama activa: {currentCategory.label}
+            </span>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleQuickCopy(currentCategory)}
+                className="px-2.5 py-1 rounded border border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-cyan-300 text-[11px] flex items-center gap-1.5"
+                title="Copiar fragmento individual"
+              >
+                {copiedId === currentCategory.id ? (
+                  <FaCheck size={10} className="text-emerald-400" />
+                ) : (
+                  <FaCopy size={10} />
+                )}
+                <span>Copiar Rama</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleOpenSnippetModal(currentCategory)}
+                className="sketch-btn py-1 px-3 text-[11px] flex items-center gap-1.5"
+              >
+                <FaCode size={10} /> Ver fragmento para skills.js
+              </button>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1">
               <label className="text-[10px] text-zinc-500">Etiqueta de la Pestaña (Tab)</label>
@@ -246,6 +298,15 @@ export default function SkillsEditor({ data = {}, technologies = [], onChange })
           Crear Categoría
         </button>
       </form>
+
+      {/* Modal para copiar fragmento */}
+      <SnippetModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        title={modalTitle}
+        fileName="src/data/content/skills.js"
+        snippetCode={modalSnippet}
+      />
     </div>
   );
 }

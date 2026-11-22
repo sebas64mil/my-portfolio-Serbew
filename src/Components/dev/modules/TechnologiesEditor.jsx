@@ -1,10 +1,18 @@
 import React, { useState } from 'react';
 import { getIcon, iconRegistry } from '../../../data/registries/iconRegistry';
-import { FaTrash, FaPlus, FaSearch } from 'react-icons/fa';
+import SnippetModal from './SnippetModal';
+import { formatItemSnippet, copyToClipboard } from '../utils/storage';
+import { FaTrash, FaPlus, FaSearch, FaCopy, FaCode, FaCheck } from 'react-icons/fa';
 
 export default function TechnologiesEditor({ data = [], onChange }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [copiedId, setCopiedId] = useState(null);
+
+  // Snippet Modal
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalSnippet, setModalSnippet] = useState('');
+  const [modalTitle, setModalTitle] = useState('');
 
   const [newId, setNewId] = useState('');
   const [newName, setNewName] = useState('');
@@ -59,6 +67,20 @@ export default function TechnologiesEditor({ data = [], onChange }) {
     setNewIcon('react');
   };
 
+  const handleOpenSnippetModal = (item) => {
+    const code = formatItemSnippet(item, 'technology');
+    setModalTitle(`Fragmento de Tecnología: ${item.name}`);
+    setModalSnippet(code);
+    setModalOpen(true);
+  };
+
+  const handleQuickCopy = async (item) => {
+    const code = formatItemSnippet(item, 'technology');
+    await copyToClipboard(code);
+    setCopiedId(item.id);
+    setTimeout(() => setCopiedId(null), 1800);
+  };
+
   const filtered = data.filter((item) => {
     const matchesSearch =
       item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -68,20 +90,20 @@ export default function TechnologiesEditor({ data = [], onChange }) {
   });
 
   return (
-    <div className="flex flex-col gap-6 max-w-4xl">
+    <div className="flex flex-col gap-6 max-w-5xl font-mono text-xs">
       <div>
-        <h3 className="text-sm font-mono font-bold text-zinc-200">
+        <h3 className="text-sm font-bold text-zinc-200">
           Catálogo Central de Tecnologías y Herramientas
         </h3>
-        <p className="text-xs text-zinc-400 font-mono">
-          Cada tecnología se define aquí una sola vez y luego se puede vincular a las ramas del Skill Tree o futuros módulos de proyectos.
+        <p className="text-xs text-zinc-400">
+          Cada tecnología se define aquí una sola vez y luego se puede vincular a las ramas del Skill Tree o a proyectos.
         </p>
       </div>
 
       {/* Formulario para agregar nueva tecnología */}
       <form
         onSubmit={handleAdd}
-        className="p-4 bg-zinc-950/80 border border-zinc-800 rounded flex flex-col md:flex-row items-end gap-3 font-mono text-xs"
+        className="p-4 bg-zinc-950/80 border border-zinc-800 rounded flex flex-col md:flex-row items-end gap-3"
       >
         <div className="flex flex-col gap-1 w-full md:w-36">
           <label className="text-[10px] text-zinc-500">ID Único (slug)</label>
@@ -147,7 +169,7 @@ export default function TechnologiesEditor({ data = [], onChange }) {
 
       {/* Barra de búsqueda y filtros */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-        <div className="flex items-center gap-2 bg-black/60 border border-zinc-700 rounded px-3 py-1.5 w-full md:w-72 font-mono text-xs">
+        <div className="flex items-center gap-2 bg-black/60 border border-zinc-700 rounded px-3 py-1.5 w-full md:w-72">
           <FaSearch size={11} className="text-zinc-500" />
           <input
             type="text"
@@ -158,7 +180,7 @@ export default function TechnologiesEditor({ data = [], onChange }) {
           />
         </div>
 
-        <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+        <div className="flex flex-wrap gap-1.5 text-[11px]">
           {categories.map((c) => (
             <button
               key={c.id}
@@ -181,11 +203,12 @@ export default function TechnologiesEditor({ data = [], onChange }) {
         {filtered.map((item) => {
           const originalIndex = data.findIndex((t) => t.id === item.id);
           const IconComp = getIcon(item.icon);
+          const isCopied = copiedId === item.id;
 
           return (
             <div
               key={item.id}
-              className="p-3 bg-zinc-900/90 border border-zinc-800 rounded font-mono text-xs flex flex-col gap-2 hover:border-zinc-700 transition-colors"
+              className="p-3 bg-zinc-900/90 border border-zinc-800 rounded flex flex-col gap-2 hover:border-zinc-700 transition-colors"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -201,14 +224,38 @@ export default function TechnologiesEditor({ data = [], onChange }) {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleDelete(originalIndex)}
-                  className="p-1.5 text-red-400 hover:text-red-300 rounded"
-                  title="Eliminar tecnología"
-                >
-                  <FaTrash size={11} />
-                </button>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => handleQuickCopy(item)}
+                    className={`p-1.5 rounded border transition-colors ${
+                      isCopied
+                        ? 'border-emerald-500 text-emerald-400 bg-emerald-950/40'
+                        : 'border-zinc-700 text-zinc-400 hover:text-cyan-300'
+                    }`}
+                    title="Copiar fragmento individual"
+                  >
+                    {isCopied ? <FaCheck size={10} /> : <FaCopy size={10} />}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleOpenSnippetModal(item)}
+                    className="p-1.5 rounded border border-zinc-700 text-zinc-400 hover:text-white"
+                    title="Ver fragmento de código"
+                  >
+                    <FaCode size={10} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(originalIndex)}
+                    className="p-1.5 text-red-400 hover:text-red-300 rounded"
+                    title="Eliminar tecnología"
+                  >
+                    <FaTrash size={10} />
+                  </button>
+                </div>
               </div>
 
               {/* Editores rápidos inline */}
@@ -241,6 +288,15 @@ export default function TechnologiesEditor({ data = [], onChange }) {
           );
         })}
       </div>
+
+      {/* Modal para copiar fragmento */}
+      <SnippetModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        title={modalTitle}
+        fileName="src/data/content/technologies.js"
+        snippetCode={modalSnippet}
+      />
     </div>
   );
 }

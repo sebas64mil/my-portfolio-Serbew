@@ -4,6 +4,8 @@ import { defaultSocialLinks } from '../../../data/content/socialLinks';
 import { defaultTechnologies } from '../../../data/content/technologies';
 import { defaultSkillsData } from '../../../data/content/skills';
 import { defaultFooterData } from '../../../data/content/footer';
+import { webProjects, gameProjects, systemsProjects } from '../../../data/projectsData';
+import { roadmaps as defaultRoadmaps } from '../../../data/roadmapData';
 
 const STORAGE_KEY = 'serbew_content_editor_data';
 
@@ -14,6 +16,12 @@ export const initialDataState = {
   technologies: defaultTechnologies,
   skills: defaultSkillsData,
   footer: defaultFooterData,
+  projects: {
+    webProjects: webProjects || [],
+    gameProjects: gameProjects || [],
+    systemsProjects: systemsProjects || [],
+  },
+  roadmaps: defaultRoadmaps || [],
 };
 
 /**
@@ -31,6 +39,8 @@ export function loadContentState() {
       technologies: parsed.technologies || defaultTechnologies,
       skills: parsed.skills || defaultSkillsData,
       footer: parsed.footer || defaultFooterData,
+      projects: parsed.projects || initialDataState.projects,
+      roadmaps: parsed.roadmaps || defaultRoadmaps,
     };
   } catch (err) {
     console.error('Error al cargar datos desde localStorage:', err);
@@ -70,6 +80,56 @@ export function hasUnsavedChanges(currentState) {
 }
 
 /**
+ * Formatea un elemento individual como fragmento (snippet) de código JS/JSON
+ * listo para pegar en los arreglos de archivos fuente.
+ */
+export function formatItemSnippet(item, type) {
+  if (!item) return '';
+
+  switch (type) {
+    case 'social':
+      return `{\n  id: '${item.id || ''}',\n  label: '${item.label || ''}',\n  platform: '${item.platform || item.label || ''}',\n  url: '${item.url || ''}',\n  icon: '${item.icon || 'github'}'\n},`;
+
+    case 'technology':
+      return `{\n  id: '${item.id || ''}',\n  name: '${item.name || ''}',\n  icon: '${item.icon || ''}',\n  category: '${item.category || 'tools'}'\n},`;
+
+    case 'navLocal':
+      return `{\n  id: '${item.id || ''}',\n  label: '${item.label || ''}',\n  href: '${item.href || '#seccion'}'\n},`;
+
+    case 'navPage':
+      return `{\n  id: '${item.id || ''}',\n  label: '${item.label || ''}',\n  path: '${item.path || item.href || ''}',\n  href: '${item.href || item.path || ''}'\n},`;
+
+    case 'stat':
+      return `{\n  id: '${item.id || ''}',\n  label: '${item.label || ''}',\n  value: ${item.value || 0}\n},`;
+
+    case 'goal':
+      return `{\n  id: '${item.id || ''}',\n  title: '${item.title || ''}',\n  desc: '${item.desc || ''}',\n  priority: '${item.priority || 'Media'}'\n},`;
+
+    case 'education':
+      return `{\n  id: '${item.id || ''}',\n  institution: '${item.institution || ''}',\n  program: '${item.program || ''}',\n  date: '${item.date || ''}',\n  desc: '${item.desc || ''}'\n},`;
+
+    case 'skillTreeBranch':
+      return `'${item.id || ''}': {\n  id: '${item.id || ''}',\n  label: '${item.label || ''}',\n  core: '${item.core || ''}',\n  technologies: ${JSON.stringify(item.technologies || [], null, 4)}\n},`;
+
+    case 'project': {
+      const extended = item.extendedDetails
+        ? `\`\n${item.extendedDetails.trim()}\n\``
+        : `\`\``;
+      return `{\n  id: '${item.id}',\n  category: '${item.category || 'Game'}',\n  title: '${item.title || ''}',\n  summary: '${item.summary || ''}',\n  coverImage: ${typeof item.coverImage === 'string' && item.coverImage.startsWith('data:') ? `'${item.coverImage}'` : (item.coverImage ? (typeof item.coverImage === 'string' ? `'${item.coverImage}'` : 'coverImage') : 'null')},\n  youtubeUrl: ${item.youtubeUrl ? `'${item.youtubeUrl}'` : 'null'},\n  tools: ${JSON.stringify(item.tools || [])},\n  extendedDetails: ${extended},\n  images: [],\n  publishPlatform: '${item.publishPlatform || ''}',\n  publishUrl: '${item.publishUrl || ''}',\n  gameTypes: ${JSON.stringify(item.gameTypes || [])}\n},`;
+    }
+
+    case 'roadmap':
+      return `{\n  id: '${item.id}',\n  title: '${item.title}',\n  tag: '${item.tag || 'Mecánicas'}',\n  description: '${item.description || ''}',\n  nodes: ${JSON.stringify(item.nodes || [], null, 4)}\n},`;
+
+    case 'roadmapNode':
+      return `{\n  id: '${item.id}',\n  label: '${item.label}',\n  desc: '${item.desc || ''}',\n  completed: ${item.completed ? 'true' : 'false'}${item.videoUrl ? `,\n  videoUrl: '${item.videoUrl}'` : ''}\n},`;
+
+    default:
+      return JSON.stringify(item, null, 2);
+  }
+}
+
+/**
  * Descarga un archivo JSON en el navegador
  */
 export function downloadJSON(filename, data) {
@@ -86,7 +146,7 @@ export function downloadJSON(filename, data) {
 }
 
 /**
- * Genera el código JavaScript listo para copiar y pegar en los archivos de src/data/content/
+ * Genera el código JavaScript listo para copiar y pegar en los archivos de src/data/
  */
 export function generateJSCode(moduleName, data) {
   const json = JSON.stringify(data, null, 2);
@@ -103,6 +163,10 @@ export function generateJSCode(moduleName, data) {
       return `/**\n * Configuración del árbol de habilidades (Skill Tree).\n */\nexport const defaultSkillsData = ${json};\n`;
     case 'footer':
       return `export const defaultFooterData = ${json};\n`;
+    case 'projects':
+      return `// Colección de Proyectos del portafolio\nexport const webProjects = ${JSON.stringify(data.webProjects || [], null, 2)};\n\nexport const gameProjects = ${JSON.stringify(data.gameProjects || [], null, 2)};\n\nexport const systemsProjects = ${JSON.stringify(data.systemsProjects || [], null, 2)};\n`;
+    case 'roadmaps':
+      return `// Roadmaps y rutas de aprendizaje/mecánicas\nexport const roadmaps = ${JSON.stringify(data, null, 2)};\n`;
     default:
       return json;
   }

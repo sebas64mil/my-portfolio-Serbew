@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { downloadJSON, generateJSCode, copyToClipboard } from '../utils/storage';
-import { FaDownload, FaCopy, FaCheck, FaFileCode } from 'react-icons/fa';
+import { FaDownload, FaCopy, FaCheck } from 'react-icons/fa';
 
 export default function ExportView({ state }) {
   const [selectedModule, setSelectedModule] = useState('landing');
@@ -9,6 +9,8 @@ export default function ExportView({ state }) {
 
   const modules = [
     { id: 'landing', label: 'Landing Page', filename: 'landing.json', data: state.landing },
+    { id: 'projects', label: 'Proyectos', filename: 'projectsData.json', data: state.projects },
+    { id: 'roadmaps', label: 'Roadmap', filename: 'roadmapData.json', data: state.roadmaps },
     { id: 'navigation', label: 'Navegación', filename: 'navigation.json', data: state.navigation },
     { id: 'socialLinks', label: 'Redes Sociales', filename: 'socialLinks.json', data: state.socialLinks },
     { id: 'technologies', label: 'Tecnologías', filename: 'technologies.json', data: state.technologies },
@@ -40,20 +42,20 @@ export default function ExportView({ state }) {
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-4xl font-mono text-xs">
+    <div className="flex flex-col gap-6 max-w-5xl font-mono text-xs">
       <div>
         <h3 className="text-sm font-bold text-zinc-200">
-          Exportación de Contenido
+          Exportación Integral de Contenido
         </h3>
         <p className="text-xs text-zinc-400 mt-1">
-          Exporta tus modificaciones a formato JSON o código JavaScript listo para incorporar a la carpeta <code className="text-cyan-400">src/data/content/</code> del proyecto.
+          Exporta tus modificaciones a formato JSON o código JavaScript listo para incorporar a los archivos de <code className="text-cyan-400">src/data/</code> del proyecto.
         </p>
       </div>
 
       {/* Descarga rápida individual */}
       <div className="p-4 bg-zinc-950/80 border border-zinc-800 rounded flex flex-col gap-3">
         <span className="font-bold text-zinc-300">Descargar archivos JSON individuales:</span>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {modules.map((mod) => (
             <button
               key={mod.id}
@@ -61,8 +63,8 @@ export default function ExportView({ state }) {
               onClick={() => downloadJSON(mod.filename, mod.data)}
               className="p-2.5 bg-zinc-900 border border-zinc-700/80 hover:border-(--sketch-primary) rounded flex items-center justify-between text-zinc-200 transition-colors"
             >
-              <span>{mod.filename}</span>
-              <FaDownload size={11} className="text-cyan-400" />
+              <span className="truncate mr-2">{mod.filename}</span>
+              <FaDownload size={11} className="text-cyan-400 shrink-0" />
             </button>
           ))}
         </div>
@@ -73,7 +75,7 @@ export default function ExportView({ state }) {
             onClick={handleDownloadAll}
             className="sketch-btn py-1.5 px-4 text-xs bg-(--sketch-primary)/20 text-(--sketch-primary) border-(--sketch-primary) flex items-center gap-1.5"
           >
-            <FaDownload size={11} /> Descargar todos los archivos
+            <FaDownload size={11} /> Descargar todos los archivos JSON
           </button>
         </div>
       </div>
@@ -131,7 +133,7 @@ export default function ExportView({ state }) {
             <button
               type="button"
               onClick={handleCopy}
-              className={`px-3 py-1.5 rounded border text-xs flex items-center gap-1.5 transition-colors ${
+              className={`px-3 py-1.5 rounded border text-xs flex items-center gap-1.5 transition-colors font-bold ${
                 copied
                   ? 'border-emerald-500 bg-emerald-950/40 text-emerald-400'
                   : 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500'

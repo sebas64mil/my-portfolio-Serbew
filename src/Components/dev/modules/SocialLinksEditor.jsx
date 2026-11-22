@@ -1,8 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { getIcon, iconRegistry } from '../../../data/registries/iconRegistry';
-import { FaTrash, FaPlus, FaExternalLinkAlt } from 'react-icons/fa';
+import SnippetModal from './SnippetModal';
+import { formatItemSnippet, copyToClipboard } from '../utils/storage';
+import { FaTrash, FaPlus, FaExternalLinkAlt, FaCopy, FaCode, FaCheck } from 'react-icons/fa';
 
 export default function SocialLinksEditor({ data = [], onChange }) {
+  const [copiedId, setCopiedId] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalSnippet, setModalSnippet] = useState('');
+  const [modalTitle, setModalTitle] = useState('');
+
   const iconKeys = Object.keys(iconRegistry);
 
   const handleChange = (index, field, value) => {
@@ -31,21 +38,35 @@ export default function SocialLinksEditor({ data = [], onChange }) {
     onChange(list);
   };
 
+  const handleOpenSnippetModal = (item) => {
+    const code = formatItemSnippet(item, 'social');
+    setModalTitle(`Fragmento para Red Social: ${item.label}`);
+    setModalSnippet(code);
+    setModalOpen(true);
+  };
+
+  const handleQuickCopy = async (item) => {
+    const code = formatItemSnippet(item, 'social');
+    await copyToClipboard(code);
+    setCopiedId(item.id);
+    setTimeout(() => setCopiedId(null), 1800);
+  };
+
   return (
-    <div className="flex flex-col gap-5 max-w-3xl">
-      <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-5 max-w-4xl font-mono text-xs">
+      <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
         <div>
-          <h3 className="text-sm font-mono font-bold text-zinc-200">
+          <h3 className="text-sm font-bold text-zinc-200">
             Enlaces Sociales y Profesionales
           </h3>
-          <p className="text-xs text-zinc-400 font-mono">
+          <p className="text-xs text-zinc-400">
             Se muestran en el Hero, en la página de Contacto y en el Footer.
           </p>
         </div>
         <button
           type="button"
           onClick={handleAdd}
-          className="sketch-btn text-xs py-1.5 px-3 flex items-center gap-1.5"
+          className="sketch-btn text-xs py-1.5 px-3 flex items-center gap-1.5 bg-(--sketch-primary)/20 text-(--sketch-primary) border-(--sketch-primary)"
         >
           <FaPlus size={10} /> Añadir Enlace
         </button>
@@ -54,11 +75,12 @@ export default function SocialLinksEditor({ data = [], onChange }) {
       <div className="flex flex-col gap-3">
         {data.map((item, i) => {
           const IconComp = getIcon(item.icon);
+          const isCopied = copiedId === item.id;
 
           return (
             <div
               key={item.id || i}
-              className="p-3 bg-zinc-900/90 border border-zinc-800 rounded font-mono text-xs flex flex-col md:flex-row items-center gap-3"
+              className="p-3 bg-zinc-900/90 border border-zinc-800 rounded flex flex-col md:flex-row items-center gap-3 hover:border-zinc-700 transition-colors"
             >
               {/* Preview de icono */}
               <div
@@ -120,19 +142,52 @@ export default function SocialLinksEditor({ data = [], onChange }) {
                 />
               </div>
 
-              {/* Eliminar */}
-              <button
-                type="button"
-                onClick={() => handleDelete(i)}
-                className="p-2 text-red-400 hover:text-red-300 rounded md:mt-4 self-end md:self-center"
-                title="Eliminar"
-              >
-                <FaTrash size={12} />
-              </button>
+              {/* Botones de Snippet individual */}
+              <div className="flex items-center gap-1 md:mt-4 self-end md:self-center">
+                <button
+                  type="button"
+                  onClick={() => handleQuickCopy(item)}
+                  className={`p-1.5 rounded border transition-colors ${
+                    isCopied
+                      ? 'border-emerald-500 text-emerald-400 bg-emerald-950/40'
+                      : 'border-zinc-700 text-zinc-400 hover:text-cyan-300 hover:border-zinc-500'
+                  }`}
+                  title="Copiar fragmento individual (1 clic)"
+                >
+                  {isCopied ? <FaCheck size={11} /> : <FaCopy size={11} />}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleOpenSnippetModal(item)}
+                  className="p-1.5 rounded border border-zinc-700 text-zinc-400 hover:text-white"
+                  title="Ver fragmento de código"
+                >
+                  <FaCode size={11} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleDelete(i)}
+                  className="p-1.5 text-red-400 hover:text-red-300 rounded"
+                  title="Eliminar"
+                >
+                  <FaTrash size={11} />
+                </button>
+              </div>
             </div>
           );
         })}
       </div>
+
+      {/* Modal para copiar fragmento */}
+      <SnippetModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        title={modalTitle}
+        fileName="src/data/content/socialLinks.js"
+        snippetCode={modalSnippet}
+      />
     </div>
   );
 }

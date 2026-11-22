@@ -7,6 +7,8 @@ import {
   hasUnsavedChanges,
 } from './utils/storage';
 import LandingEditor from './modules/LandingEditor';
+import ProjectsEditor from './modules/ProjectsEditor';
+import RoadmapEditor from './modules/RoadmapEditor';
 import NavigationEditor from './modules/NavigationEditor';
 import SocialLinksEditor from './modules/SocialLinksEditor';
 import TechnologiesEditor from './modules/TechnologiesEditor';
@@ -15,6 +17,8 @@ import FooterEditor from './modules/FooterEditor';
 import ExportView from './modules/ExportView';
 import {
   FaHome,
+  FaFolderOpen,
+  FaRoute,
   FaCompass,
   FaShareAlt,
   FaTools,
@@ -52,6 +56,8 @@ export default function ContentEditor() {
 
   const navItems = [
     { id: 'landing', label: 'Landing Page', icon: FaHome },
+    { id: 'projects', label: 'Proyectos', icon: FaFolderOpen },
+    { id: 'roadmaps', label: 'Roadmaps', icon: FaRoute },
     { id: 'navigation', label: 'Navegación', icon: FaCompass },
     { id: 'socialLinks', label: 'Redes Sociales', icon: FaShareAlt },
     { id: 'technologies', label: 'Tecnologías', icon: FaTools },
@@ -139,12 +145,30 @@ export default function ContentEditor() {
         </aside>
 
         {/* Panel de edición activo */}
-        <main className="flex-1 p-5 md:p-7 bg-[#0b0b0e] border border-zinc-800/90 rounded-md shadow-xl">
+        <main className="flex-1 p-5 md:p-7 bg-[#0b0b0e] border border-zinc-800/90 rounded-md shadow-xl overflow-hidden">
           {activeTab === 'landing' && (
             <LandingEditor
               data={content.landing}
               onChange={(updatedLanding) =>
                 setContent((prev) => ({ ...prev, landing: updatedLanding }))
+              }
+            />
+          )}
+
+          {activeTab === 'projects' && (
+            <ProjectsEditor
+              data={content.projects}
+              onChange={(updatedProjects) =>
+                setContent((prev) => ({ ...prev, projects: updatedProjects }))
+              }
+            />
+          )}
+
+          {activeTab === 'roadmaps' && (
+            <RoadmapEditor
+              data={content.roadmaps}
+              onChange={(updatedRoadmaps) =>
+                setContent((prev) => ({ ...prev, roadmaps: updatedRoadmaps }))
               }
             />
           )}
