@@ -1,22 +1,14 @@
 import React from 'react';
 import { siteData } from '../../data/siteData';
-import {
-  FaGithub,
-  FaLinkedin,
-  FaInstagram,
-  FaGamepad,
-  FaFileAlt,
-} from 'react-icons/fa';
-
-const socialIcons = {
-  GitHub: <FaGithub />,
-  LinkedIn: <FaLinkedin />,
-  Instagram: <FaInstagram />,
-  'Itch.io': <FaGamepad />,
-  CV: <FaFileAlt />,
-};
+import { getIcon } from '../../data/registries/iconRegistry';
 
 export default function Footer() {
+  const footer = siteData.footer || {
+    text: siteData.footerText,
+    tagline: siteData.footerTagline,
+    closingNote: 'Gracias por visitar mi portafolio.',
+  };
+
   return (
     <footer
       className="w-full py-10 px-6"
@@ -32,36 +24,39 @@ export default function Footer() {
             className="font-mono text-xs uppercase tracking-widest"
             style={{ color: 'var(--sketch-text-dim)' }}
           >
-            {siteData.footerText}
+            {footer.text || siteData.footerText}
           </p>
 
           <p
             className="mt-2 font-mono text-[10px] uppercase tracking-widest"
             style={{ color: 'var(--sketch-accent)' }}
           >
-            De bocetos a proyectos.
+            {footer.tagline || siteData.footerTagline}
           </p>
         </div>
 
         {/* Links Sociales */}
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {siteData.socialLinks.map((social) => (
-            <a
-              key={social.label}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sketch-btn text-[10px] py-1.5 px-3 flex items-center"
-              title={social.label}
-            >
-              {socialIcons[social.label] && (
-                <span className="mr-2">
-                  {socialIcons[social.label]}
-                </span>
-              )}
-              {social.label}
-            </a>
-          ))}
+          {siteData.socialLinks.map((social) => {
+            const Icon = getIcon(social.icon);
+            return (
+              <a
+                key={social.id || social.label}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sketch-btn text-[10px] py-1.5 px-3 flex items-center"
+                title={social.label}
+              >
+                {Icon && (
+                  <span className="mr-2">
+                    <Icon />
+                  </span>
+                )}
+                {social.label}
+              </a>
+            );
+          })}
         </div>
       </div>
 
@@ -72,7 +67,7 @@ export default function Footer() {
         className="text-center mt-4 font-mono text-[10px] uppercase tracking-widest"
         style={{ color: 'var(--sketch-text-dim)' }}
       >
-        Gracias por visitar mi portafolio.
+        {footer.closingNote || 'Gracias por visitar mi portafolio.'}
       </p>
     </footer>
   );

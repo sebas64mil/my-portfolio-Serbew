@@ -126,7 +126,7 @@ export default function SkillTree() {
       ref={(el) => (nodeRefs.current[i] = el)}
       className="sketch-card px-4 py-3 flex items-center gap-2 transition-all duration-300 hover:scale-105 cursor-default"
     >
-      <Icon className="text-lg" />
+      {Icon && <Icon className="text-lg" />}
 
       <span
         className="font-mono text-xs uppercase tracking-wider"

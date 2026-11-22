@@ -7,6 +7,11 @@ import ContactPage from './pages/ContactPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import { siteData } from './data/siteData';
 
+// Content Editor local cargado diferidamente solo en desarrollo
+const ContentEditor = import.meta.env.DEV
+  ? React.lazy(() => import('./Components/dev/ContentEditor'))
+  : null;
+
 export default function App() {
   useEffect(() => {
     if (siteData && siteData.theme) {
@@ -27,6 +32,24 @@ export default function App() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:id" element={<ProjectDetailPage />} />
         <Route path="/contact" element={<ContactPage />} />
+
+        {/* Ruta accesible únicamente en desarrollo local */}
+        {import.meta.env.DEV && ContentEditor && (
+          <Route
+            path="/dev/content"
+            element={
+              <React.Suspense
+                fallback={
+                  <div className="min-h-screen bg-[#08080a] flex items-center justify-center font-mono text-cyan-400">
+                    Cargando Content Editor...
+                  </div>
+                }
+              >
+                <ContentEditor />
+              </React.Suspense>
+            }
+          />
+        )}
       </Routes>
     </BrowserRouter>
   );
