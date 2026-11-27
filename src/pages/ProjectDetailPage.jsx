@@ -6,6 +6,7 @@ import Button from '../Components/ui/Button';
 import GridBackground from '../Components/graphics/GridBackground';
 import { webProjects, gameProjects } from '../data/projectsData';
 import { siteData } from '../data/siteData';
+import { getImageUrl } from '../utils/imageRegistry';
 import { FaGamepad, FaGithub, FaWordpress } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
 
@@ -187,7 +188,7 @@ export default function ProjectDetailPage() {
           {/* Cover image (fallback / transition state) */}
           {project.coverImage && (
             <img 
-              src={project.coverImage} 
+              src={getImageUrl(project.coverImage)} 
               alt={project.title} 
               className={`w-full h-full object-cover absolute inset-0 transition-opacity duration-1000 ${
                 youtubeId
@@ -427,11 +428,11 @@ export default function ProjectDetailPage() {
                 {project.images.map((imgSrc, index) => (
                   <div 
                     key={index}
-                    onClick={() => setSelectedImage(imgSrc)}
+                    onClick={() => setSelectedImage(getImageUrl(imgSrc))}
                     className="relative aspect-video rounded-sm overflow-hidden cursor-pointer border border-dashed border-(--sketch-border-solid) hover:border-(--sketch-secondary) transition-all duration-300 group shadow-md"
                   >
                     <img 
-                      src={imgSrc} 
+                      src={getImageUrl(imgSrc)} 
                       alt={`${project.title} Screenshot ${index + 1}`} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />

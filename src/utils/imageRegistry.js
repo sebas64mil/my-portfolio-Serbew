@@ -75,16 +75,39 @@ export function getFolders() {
 }
 
 /**
- * Dado un path relativo (como los que guarda projectsData),
- * devuelve la URL resuelta. Si ya es una URL/data‑uri, la devuelve tal cual.
+ * Dado un path (como los que guarda projectsData),
+ * devuelve la URL resuelta por Vite. Funciona tanto en dev como en build.
+ *
+ * Acepta:
+ *   • "/src/assets/Images/Juego1/CristalMazmorra.png"  (absolute src path)
+ *   • "../assets/Images/Juego1/CristalMazmorra.png"     (relative import path)
+ *   • URLs completas (http/https) y data-uri             (devueltas tal cual)
  */
 export function getImageUrl(pathOrUrl) {
   if (!pathOrUrl) return null;
-  // Ya es una URL resuelta o data‑uri
-  if (typeof pathOrUrl === 'string' && (pathOrUrl.startsWith('http') || pathOrUrl.startsWith('data:') || pathOrUrl.startsWith('/'))) {
+  if (typeof pathOrUrl !== 'string') return pathOrUrl;
+
+  // Ya es una URL externa o data-uri → devolver tal cual
+  if (pathOrUrl.startsWith('http') || pathOrUrl.startsWith('data:')) {
     return pathOrUrl;
   }
-  // Es un path relativo — buscar en el registro
-  const found = flatList.find((img) => img.path === pathOrUrl);
-  return found ? found.url : pathOrUrl;
+
+  // Buscar directamente por path relativo (import.meta.glob key)
+  const foundDirect = flatList.find((img) => img.path === pathOrUrl);
+  if (foundDirect) return foundDirect.url;
+
+  // Si viene como "/src/assets/Images/..." convertir a path relativo "../assets/Images/..."
+  if (pathOrUrl.startsWith('/src/assets/Images/')) {
+    const relativePath = pathOrUrl.replace('/src/assets/Images/', '../assets/Images/');
+    const found = flatList.find((img) => img.path === relativePath);
+    if (found) return found.url;
+  }
+
+  // Fallback: intentar buscar por nombre de archivo
+  const fileName = pathOrUrl.split('/').pop();
+  const foundByName = flatList.find((img) => img.name === fileName);
+  if (foundByName) return foundByName.url;
+
+  // Si nada coincide, devolver el path original
+  return pathOrUrl;
 }
