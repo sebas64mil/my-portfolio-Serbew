@@ -31,7 +31,7 @@ import {
 import { FaWordpress } from 'react-icons/fa6';
 import { RiTailwindCssFill } from 'react-icons/ri';
 import { MdSportsEsports, MdOutlineWeb } from 'react-icons/md';
-import { SiVrchat, SiDavinciresolve } from 'react-icons/si';
+import { SiVrchat, SiDavinciresolve, SiFirebase } from 'react-icons/si';
 
 import AsepriteIcon from '../../Components/IconsExcepcion/AsepriteIcon.jsx';
 import SubstancePainterIcon from '../../Components/IconsExcepcion/SubstanceIcon.jsx';
@@ -61,6 +61,7 @@ export const iconRegistry = {
   vuejs: FaVuejs,
   wordpress: FaWordpress,
   'web-design': MdOutlineWeb,
+  firebase: SiFirebase,
 
   // Tecnologías Extras & Diseño
   photoshop: TbBrandAdobePhotoshop,

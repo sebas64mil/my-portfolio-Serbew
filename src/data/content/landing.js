@@ -16,111 +16,49 @@ export const defaultLandingData = {
         "color": "primary"
       },
       {
-        "text": " especializado en "
+        "text": " enfocado en",
+        "bold": true
       },
       {
-        "text": "desarrollo de videojuegos",
+        "text": " desarrollo de videojuegos, desarrollo web y arte técnico en tiempo real.",
         "bold": true,
         "color": "primary"
       },
       {
-        "text": ", "
+        "text": " Me apasiona crear",
+        "color": "text"
       },
       {
-        "text": "desarrollo web",
-        "bold": true,
-        "color": "primary"
-      },
-      {
-        "text": " y "
-      },
-      {
-        "text": "arte técnico",
+        "text": " experiencias interactivas",
         "bold": true,
         "color": "secondary"
       },
       {
-        "text": ". Me apasiona transformar ideas en "
+        "text": ", combinando programación, diseño de sistemas, desarrollo frontend e integración de tecnologías backend con ",
+        "color": "text"
       },
       {
-        "text": "experiencias interactivas",
+        "text": "efectos visuales y herramientas digitales.",
         "bold": true,
         "color": "primary"
       },
       {
-        "text": ", combinando "
+        "text": " Disfruto transformar ideas en",
+        "color": "text"
       },
       {
-        "text": "programación"
-      },
-      {
-        "text": ", "
-      },
-      {
-        "text": "diseño de sistemas"
-      },
-      {
-        "text": ", "
-      },
-      {
-        "text": "efectos visuales",
+        "text": "soluciones funcionales y atractivas",
         "bold": true,
         "color": "secondary"
       },
       {
-        "text": " y "
+        "text": ", explorar nuevas tecnologías y experimentar en la intersección entre ",
+        "color": "text"
       },
       {
-        "text": "herramientas digitales"
-      },
-      {
-        "text": " para llevar un concepto desde sus primeros "
-      },
-      {
-        "text": "bocetos",
-        "bold": true,
-        "color": "primary"
-      },
-      {
-        "text": " hasta un "
-      },
-      {
-        "text": "producto funcional y atractivo",
-        "bold": true,
-        "color": "primary"
-      },
-      {
-        "text": ". Disfruto explorar nuevas "
-      },
-      {
-        "text": "tecnologías",
+        "text": "creatividad y tecnología.",
         "bold": true,
         "color": "secondary"
-      },
-      {
-        "text": ", crear "
-      },
-      {
-        "text": "soluciones innovadoras"
-      },
-      {
-        "text": " y desarrollar proyectos que integren "
-      },
-      {
-        "text": "creatividad",
-        "bold": true,
-        "color": "primary"
-      },
-      {
-        "text": " y "
-      },
-      {
-        "text": "tecnología",
-        "bold": true,
-        "color": "primary"
-      },
-      {
-        "text": " de manera significativa."
       }
     ]
   },
@@ -149,32 +87,32 @@ export const defaultLandingData = {
       "value": 6
     }
   ],
-"goals": [
-  {
-    "id": "goal-1",
-    "title": "Alcanzar el nivel B2 de inglés",
-    "desc": "Mejorar la fluidez, comprensión auditiva y lectora, ampliar mi vocabulario y fortalecer mi capacidad para comunicar ideas y conceptos técnicos en inglés, tanto en contextos cotidianos como profesionales.",
-    "priority": "Alta"
-  },
-  {
-    "id": "goal-2",
-    "title": "Fortalecer backend y bases de datos",
-    "desc": "Profundizar en el desarrollo de servicios backend, administración de bases de datos, diseño de estructuras de información e integración de APIs..",
-    "priority": "Alta"
-  },
-  {
-    "id": "goal-3",
-    "title": "Aprender Unreal Engine y VFX",
-    "desc": "Profundizar en Unreal Engine y técnicas de VFX en tiempo real, explorando herramientas utilizados en la industria de videojuegos y experiencias interactivas.",
-    "priority": "Media"
-  },
-  {
-    "id": "goal-4",
-    "title": "Potenciar mi marca personal",
-    "desc": "Consolidar mi identidad visual y comunicación profesional, compartir proyectos y aprendizajes, y adaptar mi presencia digital a las tendencias y necesidades del mercado.",
-    "priority": "Baja"
-  }
-],
+  "goals": [
+    {
+      "id": "goal-1",
+      "title": "Alcanzar el nivel B2 de inglés",
+      "desc": "Mejorar la fluidez, comprensión auditiva y lectora, ampliar mi vocabulario y fortalecer mi capacidad para comunicar ideas y conceptos técnicos en inglés, tanto en contextos cotidianos como profesionales.",
+      "priority": "Alta"
+    },
+    {
+      "id": "goal-2",
+      "title": "Fortalecer backend y bases de datos",
+      "desc": "Profundizar en el desarrollo de servicios backend, administración de bases de datos, diseño de estructuras de información e integración de APIs..",
+      "priority": "Alta"
+    },
+    {
+      "id": "goal-3",
+      "title": "Aprender Unreal Engine y VFX",
+      "desc": "Profundizar en Unreal Engine y técnicas de VFX en tiempo real, explorando herramientas utilizados en la industria de videojuegos y experiencias interactivas.",
+      "priority": "Media"
+    },
+    {
+      "id": "goal-4",
+      "title": "Potenciar mi marca personal",
+      "desc": "Consolidar mi identidad visual y comunicación profesional, compartir proyectos y aprendizajes, y adaptar mi presencia digital a las tendencias y necesidades del mercado.",
+      "priority": "Baja"
+    }
+  ],
   "education": [
     {
       "id": "edu-1",
