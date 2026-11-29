@@ -48,8 +48,8 @@ export const webProjects = [
       "/src/assets/Images/MediaLab/MediaLabImage3.png",
       "/src/assets/Images/MediaLab/MediaLabImage4.png"
     ],
-    "publishPlatform": "Web",
-    "publishUrl": "https://multimedia-page-mu.vercel.app",
+    "publishPlatform": "github",
+    "publishUrl": "https://github.com/multimediausb/MultimediaPage",
     "gameTypes": [
       "Frontend",
       "3D",
