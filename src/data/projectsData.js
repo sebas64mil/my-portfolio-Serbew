@@ -19,13 +19,42 @@ export const webProjects = [
       "/src/assets/Images/ReactionHoops/ReactionImage3.png",
       "/src/assets/Images/ReactionHoops/ReactionImage4.png"
     ],
-    "publishPlatform": "Vercel",
+    "publishPlatform": "Web",
     "publishUrl": "https://reaction-woad.vercel.app",
     "gameTypes": [
       "Tesis",
       "Dashboard",
       "3D",
       "API REST"
+    ]
+  },
+  {
+    "id": "web-2",
+    "category": "Web",
+    "title": "Media Lab propuesta",
+    "summary": "Propuesta de plataforma web para centralizar y presentar información académica, investigativa y creativa del programa de Ingeniería Multimedia de la Universidad de San Buenaventura, incluyendo proyectos, semilleros, eventos y producción científica.",
+    "coverImage": "/src/assets/Images/MediaLab/MediaLabCover.png",
+    "youtubeUrl": null,
+    "tools": [
+      "React",
+      "Three.js",
+      "figma",
+      "Vite"
+    ],
+    "extendedDetails": "Propuesta de plataforma web **Media Lab** nuevo para el programa de **Ingeniería Multimedia de la Universidad de San Buenaventura**, orientada a centralizar y presentar información académica, investigativa y creativa de la carrera, incluyendo **proyectos, semilleros, eventos y producción científica.**\n\n#### Características principales\n\n- 🎨 **Diseño de interfaz:** Propuesta visual y estructuración de la experiencia de usuario en Figma.\n- 💻 **Desarrollo frontend:** Implementación de la propuesta mediante React.\n- 🧊 **Experiencias 3D:** Integración de modelos tridimensionales y elementos interactivos en la interfaz.\n- ✨ **Animaciones e interacciones:** Transiciones, efectos visuales y animaciones vinculadas al desplazamiento.\n- 📰 **Difusión institucional:** Organización y presentación de contenidos académicos, proyectos y actividades del programa.\n\n#### Desarrollo e implementación\n\nLa plataforma busca ofrecer un espacio digital que reúna los principales recursos y actividades de **Ingeniería Multimedia**, facilitando la consulta de información sobre el programa y visibilizando su producción académica y creativa.\n\nLa propuesta contempla una experiencia web interactiva que combina diseño de interfaz, **desarrollo frontend y recursos tridimensionales** para presentar los contenidos de manera dinámica.\n\n#### Participación en el proyecto\n\n>Mi participación se centra en el diseño UI y desarrollo frontend, realizando la propuesta de diseño en Figma y su implementación mediante React, TypeScript y tecnologías web para la construcción de interfaces interactivas y experiencias visuales tridimensionales.\n\n#### Contexto del proyecto\n\nPropuesta desarrollada durante mis prácticas universitarias en el área de Comunicaciones de la Universidad de San Buenaventura, con el apoyo de la Facultad de Ingeniería Multimedia. **El proyecto se encuentra actualmente en desarrollo.**",
+    "images": [
+      "/src/assets/Images/MediaLab/MediaLabImage1.png",
+      "/src/assets/Images/MediaLab/MediaLabImage2.png",
+      "/src/assets/Images/MediaLab/MediaLabImage3.png",
+      "/src/assets/Images/MediaLab/MediaLabImage4.png"
+    ],
+    "publishPlatform": "Web",
+    "publishUrl": "https://multimedia-page-mu.vercel.app",
+    "gameTypes": [
+      "Frontend",
+      "3D",
+      "UI/UX Design",
+      "Interactive Design"
     ]
   }
 ];

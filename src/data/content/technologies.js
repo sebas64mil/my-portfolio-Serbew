@@ -163,5 +163,11 @@ export const defaultTechnologies = [
     "name": "firebase",
     "icon": "firebase",
     "category": "web-development"
+  },
+  {
+    "id": "typescript",
+    "name": "typescript",
+    "icon": "typescript",
+    "category": "web-development"
   }
 ];

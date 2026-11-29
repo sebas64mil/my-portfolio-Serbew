@@ -33,6 +33,11 @@ import { RiTailwindCssFill } from 'react-icons/ri';
 import { MdSportsEsports, MdOutlineWeb } from 'react-icons/md';
 import { SiVrchat, SiDavinciresolve, SiFirebase } from 'react-icons/si';
 
+import { BsTypescript 
+
+
+} from "react-icons/bs";
+
 import AsepriteIcon from '../../Components/IconsExcepcion/AsepriteIcon.jsx';
 import SubstancePainterIcon from '../../Components/IconsExcepcion/SubstanceIcon.jsx';
 
@@ -62,6 +67,7 @@ export const iconRegistry = {
   wordpress: FaWordpress,
   'web-design': MdOutlineWeb,
   firebase: SiFirebase,
+  typescript: BsTypescript,
 
   // Tecnologías Extras & Diseño
   photoshop: TbBrandAdobePhotoshop,

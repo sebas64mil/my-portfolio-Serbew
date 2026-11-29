@@ -24,14 +24,13 @@ export const defaultSkillsData = {
       "javascript",
       "threejs",
       "tailwind",
-      "html",
-      "css",
       "vite",
       "nodejs",
       "vuejs",
       "wordpress",
       "web-design",
-      "firebase"
+      "firebase",
+      "typescript"
     ]
   },
   "extras": {
